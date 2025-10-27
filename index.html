@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+  body { font-family: 'Montserrat', sans-serif; }
+  .hero-bg {
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1') center/cover no-repeat;
+    height: 100vh;
+  }
+  .hero-overlay {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .pulse-animate { animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  html { scroll-behavior: smooth; }
+
+  /* Ek olarak: Swiper kapsayıcıya yükseklik belirtmek iyi olur */
+  .swiper {
+    width: 100%;
+    /* Yükseklik ayarı: burada örneğin 24rem = h-96 gibi */
+    height: 24rem;
+  }
+</style>
+
+  <meta charset="UTF-8" />
+  <!-- Favicon -->
+<link rel="icon" type="image/png" href="https://cdn1.flamp.ru/b1c4da1cdc4d64e39ea456980a24c13f.jpg">
+
+<!-- SEO -->
+<title>Титан — Спортивный клуб</title>
+<meta name="description" content="Титан — спортивный клуб. Тренировки по боксу, фитнесу и силовым видам спорта. Индивидуальные программы, профессиональные тренеры и зал с современным оборудованием.">
+<meta name="keywords" content="спорт, бокс, фитнес, тренировки, спортивный клуб, Титан, зал, Баку">
+<meta name="author" content="Титан Спортивный Клуб">
+
+<!-- Для соцсетей (чтобы красиво выглядело при отправке ссылки) -->
+<meta property="og:title" content="Титан — Спортивный клуб">
+<meta property="og:description" content="Современный зал, тренировки по боксу и фитнесу. Стань сильнее с клубом Титан!">
+<meta property="og:image" content="https://cdn1.flamp.ru/b1c4da1cdc4d64e39ea456980a24c13f.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://твой-сайт.kz">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Титан - Спортивный Клуб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- feather -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <!-- vanta (подгружается с CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+
+  <!-- CSS moved to separate block (вставь Часть 2 сюда, или подключи как внешний файл) -->
+
+  <!-- SwiperJS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Navigation -->
+  <nav class="bg-black bg-opacity-90 fixed w-full z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <span class="text-red-500 font-bold text-2xl">ТИТАН</span>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-4">
+              <a href="#home" class="scroll-link text-white hover:text-red-500 px-3 py-2 rounded-md text-sm font-medium">Главная</a>
+              <a href="#trainers" class="scroll-link text-gray-300 hover:text-red-500 px-3 py-2 rounded-md text-sm font-medium">Тренеры</a>
+              <a href="#gyms" class="scroll-link text-gray-300 hover:text-red-500 px-3 py-2 rounded-md text-sm font-medium">Залы</a>
+              <a href="#prices" class="scroll-link text-gray-300 hover:text-red-500 px-3 py-2 rounded-md text-sm font-medium">Цены</a>
+              <a href="#contacts" class="scroll-link text-gray-300 hover:text-red-500 px-3 py-2 rounded-md text-sm font-medium">Контакты</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden md:block">
+          <div class="ml-4 flex items-center md:ml-6">
+            <div class="hidden md:flex space-x-3">
+  <button id="loginBtn" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm font-medium">
+    Войти
+  </button>
+  <button id="registerBtn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium">
+    Регистрация
+  </button>
+</div>
+
+          </div>
+        </div>
+
+        <div class="-mr-2 flex md:hidden">
+          <button id="mobile-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+            <i data-feather="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-black bg-opacity-95">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-white scroll-link">Главная</a>
+        <a href="#trainers" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 scroll-link">Тренеры</a>
+        <a href="#gyms" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 scroll-link">Залы</a>
+        <a href="#prices" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 scroll-link">Цены</a>
+        <a href="#contacts" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 scroll-link">Контакты</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative">
+    <header class="hero-bg">
+      <div class="hero-overlay"></div>
+    </header>
+    <div class="absolute inset-0 flex items-center justify-center z-10 text-center px-4">
+      <div>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 pulse-animate">
+          <span class="text-red-500">СТАНЬ</span> НЕПОБЕДИМЫМ
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">
+          Присоединяйтесь к самому мощному сообществу спортсменов. Персональные тренировки, современные залы и профессиональные тренеры.
+        </p>
+        <div class="space-y-4 sm:space-y-0 sm:space-x-4">
+          <a href="#prices" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg font-bold text-lg scroll-link">Начать сейчас</a>
+          <a href="#trainers" class="inline-block bg-gray-800 hover:bg-gray-700 text-white px-8 py-3 rounded-lg font-bold text-lg scroll-link">Узнать больше</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gyms / Zaly Section with Slider -->
+  <section id="gyms" class="py-20 bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">ПОЧЕМУ ВЫБИРАЮТ НАС</h2>
+        <div class="w-20 h-1 bg-red-500 mx-auto"></div>
+      </div>
+    </div>
+
+    <!-- Swiper Slider -->
+    <div class="swiper mb-16">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="https://i0.wp.com/spravka.ru/uploads/0/0/Wa/GWl0bbd2EDG1gWsn65ZI-_suLkq2zp/original_58e5e5887bbfb3af438b456f_5a6b521183d08.jpg?ssl=1" alt="Spor Salonu 1" class="rounded-lg w-full h-full object-cover">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://images.unsplash.com/photo-1623874514711-0f321325f318?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" alt="Spor Salonu 2" class="rounded-lg w-full h-full object-cover">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://ufcgymweb.azureedge.net/ufcgym-web/classes/detail/boxing-conditioning/gallery_04.jpg" alt="Spor Salonu 4" class="rounded-lg w-full h-full object-cover">
+        </div>
+        <div class="swiper-slide">
+          <img src="https://pp.userapi.com/c11010/v11010801/4d/MlSX5IzF4Mo.jpg" alt="Spor Salonu 5" class="rounded-lg w-full h-full object-cover">
+        </div>
+      </div>
+      <!-- Pagination (nokta) -->
+      <div class="swiper-pagination"></div>
+      <!-- Arrows -->
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+
+    <!-- Orijinal içerik — “Neden Bizi Seçiyorlar” kısmı -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-900 p-8 rounded-lg hover:transform hover:scale-105 transition duration-300">
+          <div class="text-red-500 mb-4"><i data-feather="award" class="w-12 h-12"></i></div>
+          <h3 class="text-xl font-bold mb-4">ПРОФЕССИОНАЛЬНЫЕ ТРЕНЕРЫ</h3>
+          <p class="text-gray-300">Наши сертифицированные тренеры помогут вам достичь любых целей в спорте и фитнесе.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-lg hover:transform hover:scale-105 transition duration-300">
+          <div class="text-red-500 mb-4"><i data-feather="activity" class="w-12 h-12"></i></div>
+          <h3 class="text-xl font-bold mb-4">СОВРЕМЕННОЕ ОБОРУДОВАНИЕ</h3>
+          <p class="text-gray-300">Только лучшие тренажеры от мировых производителей для максимально эффективных тренировок.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-lg hover:transform hover:scale-105 transition duration-300">
+          <div class="text-red-500 mb-4"><i data-feather="users" class="w-12 h-12"></i></div>
+          <h3 class="text-xl font-bold mb-4">СООБЩЕСТВО</h3>
+          <p class="text-gray-300">Присоединяйтесь к нашему дружному сообществу единомышленников и достигайте целей вместе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainers -->
+  <section id="trainers" class="py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">НАШИ ТРЕНЕРЫ</h2>
+        <div class="w-20 h-1 bg-red-500 mx-auto"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-900 rounded-lg overflow-hidden">
+          <img src="https://storage.myseldon.com/yugo/720_B2058A37D9BF568E8CB37EE27B958B6F.png" alt="Тренер" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Асхат Житкеев</h3>
+            <p class="text-red-500 mb-4">Дзюдо</p>
+            <p class="text-gray-300 mb-4">Асхат Житкеев — серебряный призёр Олимпийских игр и заслуженный мастер спорта по дзюдо. Опытный тренер и наставник, многократный чемпион Казахстана. Помогает спортсменам совершенствовать технику, силу и выносливость, сочетая традиции дзюдо с современными методами подготовки.</p>
+            <div class="flex space-x-2">
+              <span class="bg-gray-800 text-xs px-2 py-1 rounded">Уделяет внимание уважению, честности и спортивному духу</span>
+              <span class="bg-gray-800 text-xs px-2 py-1 rounded">Формирование индивидуального стиля ведения боя</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-900 rounded-lg overflow-hidden">
+          <img src="https://storage.yandexcloud.net/s3-metaratings-storage/images/c6/31/c6313c80c216ef2dbf991097120544f1.jpg" alt="Тренер" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Эмин Чагаев</h3>
+            <p class="text-red-500 mb-4">Бодибилдинг</p>
+            <p class="text-gray-300 mb-4">Эмин Чагаев — профессиональный боксёр и тренер по функциональному фитнесу. Помогает спортсменам любого уровня улучшить физическую форму, освоить технику бокса и укрепить тело через современные методы подготовки.</p>
+            <div class="flex space-x-2">
+              <span class="bg-gray-800 text-xs px-2 py-1 rounded">Развитие чувства баланса и контроля тела</span>
+              <span class="bg-gray-800 text-xs px-2 py-1 rounded">Отработка координации, скорости и гибкости</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-900 rounded-lg overflow-hidden">
+          <img src="https://cdn.nur.kz/images/1200x675/02010e1cc8030cfd.jpeg?version=1" alt="Тренер" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Ермахан Ибрагимов</h3>
+            <p class="text-red-500 mb-4">Бокс</p>
+            <p class="text-gray-300 mb-4">Ермахан Ибрагимов — олимпийский чемпион и заслуженный мастер спорта по боксу. Опытный тренер, вдохновляющий новое поколение спортсменов. Делится многолетним опытом, помогая развить силу, выносливость и уверенность через современные методы боксерской подготовки.</p>
+            <div class="flex space-x-2">
+              <span class="bg-gray-800 text-xs px-2 py-1 rounded">Формирование бойцовского характера</span>
+              <span class="bg-gray-800 text-xs px-2 py-1 rounded">Развитие тактического мышления</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="prices" class="py-20 bg-red-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">ГОТОВЫ ИЗМЕНИТЬ СЕБЯ?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Запишитесь на бесплатную первую тренировку прямо сейчас!</p>
+      <button class="bg-black hover:bg-gray-900 text-white px-8 py-3 rounded-lg font-bold text-lg">
+        Записаться <i data-feather="arrow-right" class="inline ml-2"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacts" class="bg-black py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-red-500 text-xl font-bold mb-4">ТИТАН</h3>
+          <p class="text-gray-400">Спортивный клуб для тех, кто стремится к совершенству.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Меню</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="text-gray-400 hover:text-white scroll-link">Главная</a></li>
+            <li><a href="#trainers" class="text-gray-400 hover:text-white scroll-link">Тренеры</a></li>
+            <li><a href="#gyms" class="text-gray-400 hover:text-white scroll-link">Залы</a></li>
+            <li><a href="#prices" class="text-gray-400 hover:text-white scroll-link">Цены</a></li>
+            <li><a href="#contacts" class="text-gray-400 hover:text-white scroll-link">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Контакты</h4>
+          <ul class="space-y-2">
+            <li class="text-gray-400 flex items-center"><i data-feather="map-pin" class="mr-2 w-4 h-4"></i> Кентау, ул. Панфилова, 20</li>
+            <li class="text-gray-400 flex items-center"><i data-feather="phone" class="mr-2 w-4 h-4"></i> +7 (707) 422-13-61</li>
+            <li class="text-gray-400 flex items-center"><i data-feather="phone" class="mr-2 w-4 h-4"></i> +7 (707) 422-10-96</li>
+            <li class="text-gray-400 flex items-center"><i data-feather="mail" class="mr-2 w-4 h-4"></i> rustemxelilov06@gmail.com</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Соцсети</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i data-feather="youtube"></i></a>
+          </div>
+          <div class="mt-6">
+            <p class="text-gray-400 text-sm">© 2025 ТИТАН. Все права защищены.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SwiperJS JS (external) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Модальное окно "Записаться" -->
+  <div id="signup-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+    <div class="bg-gray-900 rounded-lg p-8 w-full max-w-md relative">
+      <button id="close-modal" class="absolute top-3 right-3 text-gray-400 hover:text-white">
+        <i data-feather="x"></i>
+      </button>
+      <h2 class="text-2xl font-bold text-red-500 mb-4 text-center">Запись на тренировку</h2>
+
+      <form id="signup-form" action="https://formspree.io/f/manpzpye" method="POST" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Ваше имя</label>
+      <input type="text" name="name" required class="w-full px-3 py-2 rounded bg-gray-800 text-white border border-gray-700 focus:border-red-500">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Телефон</label>
+      <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__" class="w-full px-3 py-2 rounded bg-gray-800 text-white border border-gray-700 focus:border-red-500">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Выберите тренера</label>
+      <select name="trainer" class="w-full px-3 py-2 rounded bg-gray-800 text-white border border-gray-700 focus:border-red-500">
+        <option value="Асхат Житкеев (дзюдо)">Асхат Житкеев (дзюдо)</option>
+        <option value="Эмин Чагаев (бодибилдинг)">Эмин Чагаев (бодибилдинг)</option>
+        <option value="Ермахан Ибрагимов (бокс)">Ермахан Ибрагимов (бокс)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Тип абонемента</label>
+      <select name="plan" class="w-full px-3 py-2 rounded bg-gray-800 text-white border border-gray-700 focus:border-red-500">
+        <option value="1 месяц">1 месяц</option>
+        <option value="3 месяца">3 месяца</option>
+        <option value="6 месяцев">6 месяцев</option>
+      </select>
+    </div>
+
+    <div class="bg-gray-800 rounded p-3 text-center text-lg font-bold">
+      Цена: <span id="price" class="text-red-500">0 ₸</span>
+    </div>
+
+    <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded">
+      Отправить заявку
+    </button>
+  </form>
+  </div>
+  </div>
+
+  <!-- end of body content -->
+   <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Инициализация Vanta — элемент #home
+    try {
+      VANTA.GLOBE({
+        el: "#home",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        color: 0xff0000,
+        backgroundColor: 0x111111,
+        size: 0.8
+      });
+    } catch (e) {
+      console.warn('Vanta init failed:', e);
+    }
+
+    // Feather ikonlarını çalıştır
+    try { feather.replace(); } catch (e) { console.warn('Feather failed:', e); }
+
+    // Mobil menü toggle
+    const mobileBtn = document.getElementById('mobile-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Pürüzsüz scroll + sabit menü için offset
+    const OFFSET = 70;
+    document.querySelectorAll('a.scroll-link').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+        }
+      });
+    });
+
+    // --- Burada Swiper'ı başlatıyoruz ---
+    const swiper = new Swiper('.swiper', {
+      loop: true,
+      slidesPerView: 1,
+      spaceBetween: 20,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+
+  }); // DOMContentLoaded
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("signup-modal");
+    const openBtn = document.querySelector("#prices button");
+    const closeBtn = document.getElementById("close-modal");
+    const trainerSelect = document.querySelector('select[name="trainer"]');
+    const planSelect = document.querySelector('select[name="plan"]');
+    const priceEl = document.getElementById("price");
+    const form = document.getElementById("signup-form");
+
+    // Цены
+    const prices = {
+      "Асхат Житкеев (дзюдо)": { "1 месяц": 15000, "3 месяца": 40000, "6 месяцев": 75000 },
+      "Эмин Чагаев (бодибилдинг)": { "1 месяц": 18000, "3 месяца": 48000, "6 месяцев": 90000 },
+      "Ермахан Ибрагимов (бокс)": { "1 месяц": 20000, "3 месяца": 55000, "6 месяцев": 100000 }
+    };
+
+    // Открытие и закрытие модалки
+    openBtn.addEventListener("click", () => modal.classList.remove("hidden"));
+    closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.add("hidden"); });
+
+    // Обновление цены
+    function updatePrice() {
+      const trainer = trainerSelect.value;
+      const plan = planSelect.value;
+      if (prices[trainer] && prices[trainer][plan]) {
+        priceEl.textContent = prices[trainer][plan] + " ₸";
+      } else {
+        priceEl.textContent = "0 ₸";
+      }
+    }
+    trainerSelect.addEventListener("change", updatePrice);
+    planSelect.addEventListener("change", updatePrice);
+
+    // Отправка на Formspree
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          alert("✅ Заявка успешно отправлена!");
+          form.reset();
+          priceEl.textContent = "0 ₸";
+          modal.classList.add("hidden");
+        } else {
+          alert("⚠ Ошибка при отправке формы. Попробуйте позже.");
+        }
+      } catch (error) {
+        alert("❌ Не удалось отправить. Проверьте интернет или повторите попытку.");
+      }
+    });
+  });
+</script>
+</body>
+</html>
